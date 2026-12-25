@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova — 让思考，自成一体</title>
+<meta name="description" content="Nova 是一个会推理、能动手、可私有部署的自主 AI。自主选择工具，读写文件，验证答案，全程运行在你自己的设备上。">
+<link rel="icon" href="assets/favicon.png">
+<style>
+:root{
+  --brand:#4d6bfe; --brand-2:#7c5cff; --brand-soft:#eef2ff;
+  --ink:#0b1220; --ink-2:#1c2740; --muted:#5d6780; --line:#e6eaf5;
+  --bg:#ffffff; --bg-soft:#f6f8ff; --dark:#070b18; --dark-2:#0d1428;
+  --radius:20px; --max:1120px;
+  --shadow:0 18px 50px rgba(25,45,120,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Inter","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.65}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.grad{background:linear-gradient(100deg,var(--brand) 0%,var(--brand-2) 55%,#19b5fe 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(255,255,255,.82);border-bottom:1px solid rgba(230,234,245,.7)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo svg{width:30px;height:30px;flex:none}
+.nav-links{display:flex;gap:26px;margin-left:12px;font-size:14.5px;color:#36425c}
+.nav-links a{position:relative;padding:6px 0;transition:color .2s}
+.nav-links a:hover{color:var(--brand)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;font-size:14.5px;font-weight:600;
+  padding:10px 18px;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 22px rgba(77,107,254,.32)}
+.btn-primary:hover{background:#3d5cf0}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink-2)}
+.btn-ghost:hover{border-color:#c8d3ff;color:var(--brand)}
+.btn-lg{padding:14px 26px;font-size:16px;border-radius:14px}
+.burger{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;width:40px;height:40px;font-size:18px;cursor:pointer}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:86px 0 40px;overflow:hidden;text-align:center}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto -10%;height:720px;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 30%,rgba(77,107,254,.16),transparent 62%),
+             radial-gradient(ellipse at 78% 18%,rgba(124,92,255,.12),transparent 55%),
+             radial-gradient(ellipse at 20% 20%,rgba(25,181,254,.10),transparent 55%)}
+.hero-in{position:relative;max-width:880px;margin:0 auto;padding:0 24px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#31449e;
+  background:#eef2ff;border:1px solid #dbe3ff;border-radius:999px;padding:6px 14px}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.16)}
+.hero h1{margin:22px 0 16px;font-size:clamp(40px,6.4vw,68px);line-height:1.08;letter-spacing:-.035em;font-weight:800}
+.hero .sub{font-size:clamp(16px,1.8vw,19px);color:var(--muted);max-width:660px;margin:0 auto 34px}
+.ask{max-width:740px;margin:0 auto;background:#fff;border:1px solid #e3e9fb;border-radius:22px;box-shadow:0 24px 60px rgba(30,52,140,.13);padding:16px 16px 12px;text-align:left;transition:border-color .2s,box-shadow .2s}
+.ask:focus-within{border-color:#b9c8ff;box-shadow:0 26px 70px rgba(50,76,190,.2)}
+.ask textarea{width:100%;border:0;outline:0;resize:none;font:inherit;font-size:16.5px;color:var(--ink);background:transparent;min-height:52px;line-height:1.55}
+.ask textarea::placeholder{color:#96a0b8}
+.ask-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:6px}
+.chip{font-size:12.5px;font-weight:600;color:#48557a;background:#f3f5fd;border:1px solid #e6eaf7;border-radius:999px;padding:6px 12px;cursor:pointer;transition:.18s}
+.chip:hover{background:#e9eeff;border-color:#c9d5ff;color:var(--brand)}
+.chip.on{background:#e8edff;border-color:#b9c8ff;color:var(--brand)}
+.ask-send{margin-left:auto;width:42px;height:42px;border-radius:13px;border:0;background:var(--brand);color:#fff;display:grid;place-items:center;cursor:pointer;transition:.18s;flex:none}
+.ask-send:hover{background:#3a59ee;transform:translateY(-1px)}
+.quick{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.quick button{font-size:13.5px;color:#3d4a68;background:rgba(255,255,255,.75);border:1px solid #e2e8f8;border-radius:999px;padding:8px 16px;cursor:pointer;transition:.18s}
+.quick button:hover{border-color:#b9c8ff;color:var(--brand);background:#fff;transform:translateY(-1px)}
+
+/* ---------- stat strip ---------- */
+.stats{max-width:1120px;margin:46px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.stat{background:#fff;padding:20px 18px;text-align:center}
+.stat b{display:block;font-size:26px;letter-spacing:-.02em;font-weight:800}
+.stat span{font-size:12.5px;color:var(--muted)}
+
+/* ---------- sections ---------- */
+section{padding:88px 0;scroll-margin-top:76px}
+.sec-head{text-align:center;max-width:700px;margin:0 auto 48px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+.sec-head h2{font-size:clamp(28px,4vw,42px);line-height:1.18;letter-spacing:-.03em;margin:0 0 14px;font-weight:800}
+.sec-head p{color:var(--muted);font-size:16.5px;margin:0}
+
+/* features */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#d5defb}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px;background:linear-gradient(135deg,#eef2ff,#e6f0ff);color:var(--brand)}
+.ico svg{width:24px;height:24px}
+.card h3{margin:0 0 8px;font-size:18.5px;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:14.8px}
+.card .tag{position:absolute;right:18px;top:18px;font-size:11.5px;font-weight:700;color:#7d8bb0;background:#f5f7fd;padding:3px 9px;border-radius:999px}
+
+/* process */
+.flow{background:linear-gradient(180deg,#f4f7ff,#eef3ff);border:1px solid #dfe7fd;border-radius:26px;padding:40px 30px}
+.flow-row{display:flex;align-items:stretch;gap:12px}
+.step{flex:1;background:#fff;border:1px solid #e1e8fb;border-radius:16px;padding:18px 16px;text-align:center;box-shadow:0 6px 18px rgba(40,60,140,.05)}
+.step .n{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--brand);margin-bottom:8px}
+.step h4{margin:0 0 6px;font-size:15.5px}
+.step p{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
+.arrow{display:grid;place-items:center;color:#9fb0e6;font-size:20px;font-weight:700;flex:none}
+.flow-note{text-align:center;margin:22px 0 0;font-size:13.5px;color:#5f6f96}
+
+/* models (dark) */
+.dark{background:radial-gradient(1200px 500px at 15% 0%,rgba(77,107,254,.22),transparent 60%),radial-gradient(900px 480px at 88% 100%,rgba(124,92,255,.2),transparent 60%),var(--dark);color:#e8edff}
+.dark .sec-head p{color:#9aa7c7}
+.dark .eyebrow{color:#8ea4ff}
+.models{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.mcard{background:rgba(255,255,255,.045);border:1px solid rgba(160,180,255,.16);border-radius:24px;padding:30px;position:relative;overflow:hidden;backdrop-filter:blur(8px)}
+.mcard::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(77,107,254,.35),transparent 65%);pointer-events:none}
+.mcard h3{margin:0;font-size:23px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.mcard .ver{font-size:11.5px;font-weight:700;color:#cdd8ff;background:rgba(255,255,255,.09);padding:3px 9px;border-radius:999px}
+.mcard>p{color:#9dabcc;font-size:14.5px;margin:10px 0 22px}
+.mrow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid rgba(160,180,255,.12);font-size:13.8px}
+.mrow span{color:#8e9cbe}
+.mrow b{color:#f1f5ff;font-weight:600;text-align:right}
+.bars{margin-top:18px;display:flex;flex-direction:column;gap:13px}
+.bar-label{display:flex;justify-content:space-between;font-size:12.5px;color:#a9b6d8;margin-bottom:6px}
+.bar{height:8px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#5b7bff,#9b7cff)}
+.bar.base i{background:rgba(160,180,255,.4)}
+.mchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.mchips span{font-size:12px;color:#c4d0f2;border:1px solid rgba(160,180,255,.2);border-radius:999px;padding:5px 11px}
+
+/* promo */
+.poster{position:relative;border-radius:26px;overflow:hidden;border:1px solid #1b2a55;background:
+  radial-gradient(700px 360px at 20% 20%,rgba(77,107,254,.45),transparent 60%),
+  radial-gradient(700px 380px at 85% 80%,rgba(124,92,255,.4),transparent 60%),#050917;
+  aspect-ratio:16/8.2;display:grid;place-items:center;cursor:pointer;color:#fff}
+.poster .gridlines{position:absolute;inset:0;background-image:linear-gradient(rgba(140,170,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(140,170,255,.08) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
+.poster .big{font-size:clamp(42px,8vw,104px);font-weight:900;letter-spacing:.12em;line-height:1;background:linear-gradient(120deg,#fff,#9fb6ff 60%,#8c7dff);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.poster .en{position:absolute;bottom:24px;left:28px;font-size:12.5px;letter-spacing:.22em;color:#8ea2d6;text-transform:uppercase}
+.poster .play{position:absolute;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;backdrop-filter:blur(6px);transition:transform .25s,background .25s}
+.poster:hover .play{transform:scale(1.06);background:rgba(255,255,255,.2)}
+.poster .play svg{width:30px;height:30px;margin-left:4px}
+.poster .meta{position:absolute;bottom:24px;right:28px;font-size:12.5px;color:#9fb0e6;display:flex;gap:14px}
+.promo-actions{display:flex;justify-content:center;gap:12px;margin-top:24px;flex-wrap:wrap}
+
+/* try demo */
+.try-wrap{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.window{max-width:1000px;margin:0 auto;border-radius:20px;overflow:hidden;border:1px solid #dce4f8;background:#fff;box-shadow:0 30px 70px rgba(30,50,130,.14)}
+.window-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#f7f9ff;border-bottom:1px solid #e8edfb}
+.window-bar i{width:11px;height:11px;border-radius:50%;display:block}
+.window-bar .u{margin-left:12px;font-size:12.5px;color:#7c88a6;background:#fff;border:1px solid #e6ebfa;border-radius:8px;padding:3px 12px;flex:1;max-width:340px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.window iframe{display:block;width:100%;height:600px;border:0;background:#fff}
+
+/* download */
+.dl-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:20px}
+.dl-grid .card{display:flex;flex-direction:column}
+.dl-grid .card .btn{margin-top:18px;align-self:flex-start}
+.dl-list{margin:14px 0 0;padding:0;list-style:none;font-size:13.8px;color:var(--muted)}
+.dl-list li{padding:5px 0 5px 22px;position:relative}
+.dl-list li::before{content:"";position:absolute;left:2px;top:12px;width:9px;height:9px;border-radius:50%;border:2px solid var(--brand);opacity:.65}
+.note{margin-top:18px;text-align:center;font-size:12.5px;color:#8b96b0}
+
+/* footer */
+footer{background:#070b18;color:#93a1c2;padding:52px 0 30px;margin-top:0}
+.foot-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:30px;border-bottom:1px solid rgba(160,180,255,.12)}
+.foot-brand{max-width:330px}
+.foot-brand .logo{color:#fff}
+.foot-brand p{font-size:13.5px;margin:12px 0 0;color:#8190b3}
+.foot-cols{display:flex;gap:64px;flex-wrap:wrap}
+.foot-cols h5{margin:0 0 12px;font-size:13px;color:#e5ebff;letter-spacing:.04em}
+.foot-cols a{display:block;font-size:13.5px;padding:4px 0;color:#93a1c2}
+.foot-cols a:hover{color:#fff}
+.foot-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:22px;font-size:12.5px;color:#6f7da0}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(4,7,16,.88);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-box{width:min(1180px,96vw);aspect-ratio:16/9;max-height:92vh;border-radius:16px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.6);background:#000;position:relative}
+.modal-box iframe{width:100%;height:100%;border:0;display:block}
+.modal-close{position:absolute;top:-44px;right:0;color:#fff;background:none;border:0;font-size:15px;cursor:pointer;display:flex;align-items:center;gap:6px;opacity:.85}
+.modal{flex-direction:column}
+.modal .stage{position:relative;width:min(1180px,96vw)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* responsive */
+@media (max-width:920px){
+  .grid-3{grid-template-columns:1fr 1fr}
+  .models{grid-template-columns:1fr}
+  .dl-grid{grid-template-columns:1fr}
+  .flow-row{flex-direction:column}
+  .arrow{transform:rotate(90deg);padding:2px 0}
+  .stats{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .nav-links.open{display:flex;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:16px 24px;border-bottom:1px solid var(--line);gap:14px;margin:0}
+  .burger{display:block;margin-left:auto}
+  .nav-right{margin-left:0}
+  .nav-right .btn-ghost{display:none}
+}
+@media (max-width:600px){
+  .grid-3{grid-template-columns:1fr}
+  .hero{padding-top:56px}
+  section{padding:64px 0}
+  .stat b{font-size:21px}
+  .nav-in{gap:12px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top" aria-label="Nova 首页">
+      <svg viewBox="0 0 40 40" fill="none"><defs><linearGradient id="lg" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#4d6bfe"/><stop offset="1" stop-color="#8b6bff"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#lg)"/><path d="M11 28V12l18 16V12" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="10" r="3" fill="#7ff0ff"/></svg>
+      <span>Nova</span>
+    </a>
+    <button class="burger" id="burger" aria-label="菜单">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#features">能力</a>
+      <a href="#how">如何工作</a>
+      <a href="#models">模型</a>
+      <a href="#film">宣传片</a>
+      <a href="#try">在线体验</a>
+      <a href="#download">下载部署</a>
+    </div>
+    <div class="nav-right">
+      <a class="btn btn-ghost" href="promo.html" target="_blank" rel="noopener">观看宣传片</a>
+      <a class="btn btn-primary" href="__TRY_URL__">立即体验</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-in">
+    <span class="badge"><span class="dot"></span>NovaSelf-4B · 自研策略内核 · 完全离线</span>
+    <h1>让思考，<span class="grad">自成一体</span></h1>
+    <p class="sub">你好，我是 Nova。一个会推理、能动手、可私有部署的自主 AI。<br>自主规划步骤、调用工具、验证答案 —— 全程运行在你自己的设备上。</p>
+
+    <form class="ask" id="askForm" autocomplete="off">
+      <textarea id="askInput" rows="1" placeholder="给 Nova 一个目标，例如：算一下 123×45+67，写入 result.txt 并说明依据" aria-label="输入任务"></textarea>
+      <div class="ask-bar">
+        <button type="button" class="chip on" data-cap="planner">自主规划</button>
+        <button type="button" class="chip on" data-cap="tools">工具调用</button>
+        <button type="button" class="chip on" data-cap="verify">答案自检</button>
+        <button type="button" class="chip" data-cap="local">本地离线</button>
+        <button class="ask-send" type="submit" aria-label="发送">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </button>
+      </div>
+    </form>
+    <div class="quick">
+      <button data-q="你好，请介绍一下你自己">👋 打个招呼</button>
+      <button data-q="算一下 123×45+67，写入 result.txt 并说明依据">🧮 算数并写文件</button>
+      <button data-q="用三句话解释什么是注意力机制">💡 解释一个概念</button>
+      <button data-q="帮我写一段春天的短诗">✍️ 写一首短诗</button>
+    </div>
+  </div>
+</header>
+
+<div class="stats reveal">
+  <div class="stat"><b class="grad">94.8%</b><span>策略路由准确率（3 模型集成 · 5 折交叉验证）</span></div>
+  <div class="stat"><b class="grad">1.2s</b><span>简单对话首字响应</span></div>
+  <div class="stat"><b class="grad">2.7 GB</b><span>轻量权重 · 纯 CPU 可运行</span></div>
+  <div class="stat"><b class="grad">100%</b><span>本地运行 · 零外部 API 依赖</span></div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Why Nova</div>
+      <h2>不只是回答，而是把事情做成</h2>
+      <p>从“给建议”到“交付结果”，Nova 把推理、工具与自我验证放进同一条链路。</p>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></div><span class="tag">ReAct</span><h3>自主规划</h3><p>给出目标，Nova 自己拆解步骤、决定下一动作；重复动作会被识别并自动换路。</p></div>
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5l5 5-9.5 9.5H5v-5z"/><path d="M12 7l5 5"/><path d="M4 20h6"/></svg></div><span class="tag">Tools</span><h3>真实动手</h3><p>读写工作区文件、计算器、白名单命令、HTTP 取证与长期记忆，共 10 个内置工具。</p></div>
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6z"/><path d="M9 12l2.2 2.2L15.4 10"/></svg></div><span class="tag">Verify</span><h3>答案自检</h3><p>交付前先过证据门控与验证器：数字要有工具依据、文件要真的落盘，不通过就自纠。</p></div>
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/><circle cx="12" cy="15" r="1.4"/></svg></div><span class="tag">Local</span><h3>本地隐私</h3><p>权重与数据都在你电脑里，断网也能用；不上传对话，不依赖任何外部模型 API。</p></div>
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/></svg></div><span class="tag">Fast</span><h3>轻快响应</h3><p>寒暄与直答走快路径，跳过工具与思考，说句“你好”只要一秒多；复杂任务才动用完整推理。</p></div>
+      <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/><path d="M7 9h4M7 12h7"/></svg></div><span class="tag">Single Folder</span><h3>一个文件夹带走</h3><p>应用、模型、运行环境、数据全部收在一个目录里，双击即用，也方便整体拷走部署。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">How it works</div>
+      <h2>一条从目标到交付的完整闭环</h2>
+      <p>自研策略内核先判断任务类型与预算，再由推理内核驱动执行与验收。</p>
+    </div>
+    <div class="flow reveal">
+      <div class="flow-row">
+        <div class="step"><div class="n">STEP 01</div><h4>理解目标</h4><p>输入一句话任务，自动携带最近会话上下文</p></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">STEP 02</div><h4>NovaSelf 路由</h4><p>本地策略权重判断任务类型、思考预算与轮数上限</p></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">STEP 03</div><h4>ReAct 执行</h4><p>模型自主选择工具，读写文件 / 计算 / 命令 / 检索记忆</p></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">STEP 04</div><h4>证据自检</h4><p>核验数字、文件与工具结果，不通过则带着问题重做</p></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">STEP 05</div><h4>交付答案</h4><p>输出结论与依据，过程可追溯、可复现</p></div>
+      </div>
+      <p class="flow-note">简单寒暄与直答自动走快路径（单次调用、无工具、不思考），复杂任务才进入完整闭环。</p>
+    </div>
+  </div>
+</section>
+
+<section id="models" class="dark">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Models</div>
+      <h2>两个模型，一套体系</h2>
+      <p>Nova-4B 负责理解与生成，NovaSelf-4B 负责策略与决策；均由 Nova 自有管线训练与打磨。</p>
+    </div>
+    <div class="models">
+      <div class="mcard reveal">
+        <h3>Nova-4B <span class="ver">本地推理</span></h3>
+        <p>轻量级自主模型，量化后 2.7 GB，纯 CPU 即可流畅对话与执行任务。</p>
+        <div class="mrow"><span>参数规模</span><b>4B</b></div>
+        <div class="mrow"><span>量化格式</span><b>Q4_K_M · GGUF</b></div>
+        <div class="mrow"><span>上下文窗口</span><b>8K 运行 · 原生 262K</b></div>
+        <div class="mrow"><span>运行环境</span><b>Windows 原生应用 · 纯 CPU</b></div>
+        <div class="mrow"><span>响应速度</span><b>寒暄约 1.2s · 直答约 4s</b></div>
+        <div class="mchips"><span>中文优先</span><span>工具调用</span><span>离线可用</span><span>可导入其他 GGUF</span></div>
+      </div>
+      <div class="mcard reveal">
+        <h3>NovaSelf-4B <span class="ver">自研策略内核</span></h3>
+        <p>以 Nova 自身执行轨迹与教师标注自蒸馏训练，叠加高置信规则守卫，判断“该怎么想、该用几步”。</p>
+        <div class="bars">
+          <div><div class="bar-label"><span>NovaSelf 策略模型（3 模型集成 · 5 折 CV）</span><b>94.8%</b></div><div class="bar"><i style="width:94.8%"></i></div></div>
+          <div><div class="bar-label"><span>线性同特征基线</span><b>88.7%</b></div><div class="bar base"><i style="width:88.7%"></i></div></div>
+          <div><div class="bar-label"><span>多数类基线</span><b>17.0%</b></div><div class="bar base"><i style="width:17%"></i></div></div>
+        </div>
+        <div class="mchips"><span>223 条策略样本</span><span>规则守卫 + 3 模型集成</span><span>5 折交叉验证</span><span>权重 1.3 MB</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="film">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Film</div>
+      <h2>Nova 宣传片</h2>
+      <p>约 96 秒 · 无声动态短片 · 建议全屏观看 —— 从一句话开始，看 Nova 把想法变成可验证的结果。</p>
+    </div>
+    <div class="poster reveal" id="poster" role="button" tabindex="0" aria-label="播放 Nova 宣传片">
+      <div class="gridlines"></div>
+      <div class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+      <div class="big">NOVA</div>
+      <div class="en">A film about doing, not just answering</div>
+      <div class="meta"><span>01:36 概念片</span><span>无声</span><span>2026</span></div>
+    </div>
+    <div class="promo-actions reveal">
+      <button class="btn btn-primary btn-lg" id="playFilm">▶ 播放宣传片</button>
+      <a class="btn btn-ghost btn-lg" href="promo.html" target="_blank" rel="noopener">全屏打开</a>
+    </div>
+  </div>
+</section>
+
+<section id="try" class="try-wrap" style="padding-top:64px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Try it</div>
+      <h2>在线体验 Nova</h2>
+      <p>直接在这里对话：演示模式内置示例回复，接入你自己的 NovaCore 服务即为真实模型。</p>
+    </div>
+    <div class="window reveal">
+      <div class="window-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="u">Nova — 在线体验 · Nova-4B</span></div>
+      <iframe src="__TRY_URL__?embed=1" title="Nova 在线体验" loading="lazy"></iframe>
+    </div>
+    <p class="note">在线体验为静态演示；要连真实模型，请参考 <code>assets/config.js</code> 填入你的服务地址。</p>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Get Nova</div>
+      <h2>把 Nova 带到你的设备</h2>
+      <p>本机双击即用，或部署到你自己的服务器与云端。</p>
+    </div>
+    <div class="dl-grid">
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5"/><path d="M5 21h14"/></svg></div>
+        <h3>Windows 本机版</h3>
+        <p>原生桌面应用，不是浏览器壳。解压后双击 NovaCore.exe 即可启动，窗口、后端与本机模型一起就绪。</p>
+        <ul class="dl-list"><li>原生窗口，无黑框，双击即用</li><li>内置对话、任务轨迹与设置中心</li><li>完全离线，不调用外部 API</li></ul>
+        <a class="btn btn-primary" href="downloads/NovaCore-本机版_1.6.1.zip" id="dlLatest" download>下载本机版 v1.6.1</a>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg></div>
+        <h3>云端 / 服务器</h3>
+        <p>同一套代码可跑在容器里：Docker、任意云主机或 GPU 平台，接上模型服务即可提供网页与 API。</p>
+        <ul class="dl-list"><li>Docker Compose 一键启动</li><li>OpenAI 兼容接口</li><li>可接入任意 GGUF 模型</li></ul>
+        <a class="btn btn-ghost" href="README.md" target="_blank" rel="noopener">查看部署说明</a>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></div>
+        <h3>网站开源可改</h3>
+        <p>本站为纯静态文件，零依赖、可直接托管到 Cloudflare Pages / Vercel / 任意对象存储。</p>
+        <ul class="dl-list"><li>index.html 首页</li><li>promo.html 宣传片</li><li>try.html 在线体验</li></ul>
+        <a class="btn btn-ghost" href="README.md" target="_blank" rel="noopener">查看站点说明</a>
+      </div>
+    </div>
+    <p class="note">测试账号演示环境：NovaCore 1.6.1 · Nova-4B · NovaSelf-4B v1.2。模型与站点名称统一为 Nova。</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="#top">
+          <svg viewBox="0 0 40 40" fill="none"><defs><linearGradient id="lg2" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#4d6bfe"/><stop offset="1" stop-color="#8b6bff"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#lg2)"/><path d="M11 28V12l18 16V12" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="10" r="3" fill="#7ff0ff"/></svg>
+          <span>Nova</span>
+        </a>
+        <p>会推理、能动手、可自检的自主 AI。让思考，自成一体。</p>
+      </div>
+      <div class="foot-cols">
+        <div><h5>产品</h5><a href="#features">能力</a><a href="#models">模型</a><a href="#film">宣传片</a><a href="__TRY_URL__">在线体验</a></div>
+        <div><h5>资源</h5><a href="#download">下载</a><a href="promo.html">宣传片源码</a><a href="assets/config.js">接入配置</a></div>
+        <div><h5>关于</h5><a href="#how">技术架构</a><a href="#models">评测数据</a><a href="#top">回到顶部</a></div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Nova · NovaCore &amp; NovaSelf-4B</span>
+      <span>本站为 Nova 官方宣传站 · 纯静态 · 无追踪脚本</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="filmModal" aria-hidden="true">
+  <div class="stage">
+    <button class="modal-close" id="closeFilm">✕ 关闭 (Esc)</button>
+    <div class="modal-box"><iframe id="filmFrame" title="Nova 宣传片" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+  </div>
+</div>
+
+<script src="assets/config.js"></script>
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+
+  // 移动端菜单
+  var burger = $('#burger'), links = $('#navLinks');
+  burger && burger.addEventListener('click', function(){ links.classList.toggle('open'); });
+  links && links.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ links.classList.remove('open'); }); });
+
+  // 输入框自适应高度 + 提交跳转
+  var ta = $('#askInput');
+  function autosize(){ ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 140) + 'px'; }
+  ta && ta.addEventListener('input', autosize);
+  function go(q){
+    if(!q) q = '你好，请介绍一下你自己';
+    location.href = '__TRY_URL__?q=' + encodeURIComponent(q);
+  }
+  $('#askForm') && $('#askForm').addEventListener('submit', function(e){ e.preventDefault(); go(ta.value.trim()); });
+  ta && ta.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); go(ta.value.trim()); } });
+  document.querySelectorAll('.quick button').forEach(function(b){ b.addEventListener('click', function(){ go(b.dataset.q); }); });
+  document.querySelectorAll('.chip[data-cap]').forEach(function(c){
+    c.addEventListener('click', function(){ c.classList.toggle('on'); if(!c.classList.contains('on')) c.blend = 1; });
+  });
+
+  // 滚动显现
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold: .12}) : null;
+  document.querySelectorAll('.reveal').forEach(function(el, i){
+    el.style.transitionDelay = (i % 4) * 70 + 'ms';
+    if(io) io.observe(el); else el.classList.add('in');
+  });
+  // 兜底：打印/无头/旧浏览器下 IntersectionObserver 不触发时，保证内容一定可见
+  setTimeout(function(){
+    document.querySelectorAll('.reveal:not(.in)').forEach(function(el){ el.classList.add('in'); });
+  }, 1500);
+
+  // 宣传片弹窗
+  var modal = $('#filmModal'), frame = $('#filmFrame');
+  function openFilm(){
+    frame.src = 'promo.html?autoplay=1&modal=1';
+    modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeFilm(){
+    modal.classList.remove('open'); modal.setAttribute('aria-hidden','true');
+    frame.src = ''; document.body.style.overflow = '';
+  }
+  ['#poster','#playFilm'].forEach(function(s){ var el = $(s); el && el.addEventListener('click', openFilm); });
+  $('#poster') && $('#poster').addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openFilm(); } });
+  $('#closeFilm') && $('#closeFilm').addEventListener('click', closeFilm);
+  modal && modal.addEventListener('click', function(e){ if(e.target === modal) closeFilm(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && modal.classList.contains('open')) closeFilm(); });
+})();
+</script>
+</body>
+</html>
