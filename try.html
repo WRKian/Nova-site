@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova — 实机画面集</title>
+<meta name="description" content="NovaCore 3.0.0 在 Windows 上真实运行的截图，逐张可放大查看。">
+<link rel="icon" href="assets/favicon.png">
+<style>
+:root{
+  --paper:#f1f6fb; --card:#fbfdff; --soft:#e3edf8;
+  --line:#ccdceb; --line-2:#b3cae0;
+  --ink:#1f354d; --ink-2:#3d566f; --muted:#657f98;
+  --accent:#2563b0; --moss:#2b6b94; --moss-soft:#e0eff8;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+.nav{border-bottom:1px solid var(--line);background:rgba(241,246,251,.94);position:sticky;top:0;z-index:20}
+.nav-in{max-width:1040px;margin:0 auto;padding:0 28px;height:66px;display:flex;align-items:center;gap:22px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:650;font-size:18px}
+.logo img{width:32px;height:32px;display:block}
+.nav a.lnk{font-size:14px;color:var(--muted)}
+.nav a.lnk:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:8px;font-size:14px;font-weight:600;
+  padding:10px 18px;border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);cursor:pointer}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#ffffff}
+.btn-primary:hover{background:#1c4f8f}
+.nav-right{margin-left:auto}
+header{padding:56px 0 36px;text-align:center}
+header h1{margin:12px 0 10px;font-size:clamp(28px,4vw,40px);line-height:1.25}
+header p{margin:0 auto 22px;max-width:620px;color:var(--muted);font-size:15px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.gallery{display:flex;flex-direction:column;gap:34px;padding-bottom:56px}
+.g-item .head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.g-item .no{font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:650}
+.g-item h2{margin:0;font-size:19px}
+.g-item .desc{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.shot{border:1px solid var(--line-2);border-radius:10px;overflow:hidden;background:var(--card);box-shadow:0 10px 28px rgba(31,72,120,.07)}
+.shot-bar{display:flex;align-items:center;gap:9px;padding:10px 14px;background:var(--soft);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.shot-bar .dots{display:flex;gap:6px}
+.shot-bar .dots i{width:9px;height:9px;border-radius:50%;background:#b8cde1;display:block}
+.shot-bar .tag{margin-left:auto;font-size:12px;color:var(--moss);background:var(--moss-soft);border-radius:6px;padding:2px 9px}
+.shot button{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto}
+footer{background:var(--soft);padding:30px 0;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(22,44,68,.86);display:none;align-items:center;justify-content:center;padding:24px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:96vw;max-height:90vh;border-radius:8px}
+.lightbox .close{position:absolute;top:18px;right:22px;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+@media (max-width:600px){ header{padding-top:32px} .nav-right .btn{display:none} }
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-in">
+  <a class="logo" href="index.html"><img src="assets/logo.svg" alt=""><span>Nova</span></a>
+  <a class="lnk" href="index.html#demo">实机演示</a>
+  <a class="lnk" href="promo.html">演示片</a>
+  <a class="lnk" href="index.html#download">下载</a>
+  <div class="nav-right"><a class="btn btn-primary" href="index.html#download">下载本机版</a></div>
+</div></nav>
+
+<header>
+  <div class="wrap">
+    <img src="assets/logo.svg" alt="" width="48" height="48">
+    <h1>实机画面集</h1>
+    <p>这里是 NovaCore 3.0.0 在 Windows 上真实运行时的截图。没有画出来的假界面，也没有模拟回复；想亲自操作，下载本机版即可。</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="promo.html">播放实机演示片</a>
+      <a class="btn" href="index.html#download">下载本机版 v3.0.0</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap gallery">
+  <div class="g-item">
+    <div class="head"><span class="no">01</span><h2>真实任务执行：计算并写文件</h2></div>
+    <div class="shot"><div class="shot-bar"><span class="dots"><i></i><i></i><i></i></span><span>对话 · 轨迹</span><span class="tag">真实执行</span></div>
+      <button data-zoom="assets/shots/05_task.png"><img src="assets/shots/05_task.png" alt="真实任务执行画面" loading="lazy"></button></div>
+    <p class="desc">输入「算一下 123×45+67，写入 result.txt，并说明依据」，工具求值、文件落盘、轨迹记录一目了然。</p>
+  </div>
+  <div class="g-item">
+    <div class="head"><span class="no">02</span><h2>文档预览：result.txt 的真实内容</h2></div>
+    <div class="shot"><div class="shot-bar"><span class="dots"><i></i><i></i><i></i></span><span>右侧面板 · 文档</span><span class="tag">真实内容</span></div>
+      <button data-zoom="assets/shots/05c_doc.png"><img src="assets/shots/05c_doc.png" alt="result.txt 文档预览" loading="lazy"></button></div>
+    <p class="desc">生成的 result.txt 就在工作区里，右侧直接显示计算结果与依据。</p>
+  </div>
+  <div class="g-item">
+    <div class="head"><span class="no">03</span><h2>设置中心</h2></div>
+    <div class="shot"><div class="shot-bar"><span class="dots"><i></i><i></i><i></i></span><span>设置 · 通用</span><span class="tag">9 分区 · 49 项</span></div>
+      <button data-zoom="assets/shots/03_settings.png"><img src="assets/shots/03_settings.png" alt="设置中心" loading="lazy"></button></div>
+    <p class="desc">界面、模型、循环、终端、子智能体、检索、插件、日志与账号，改完点保存立即生效。</p>
+  </div>
+  <div class="g-item">
+    <div class="head"><span class="no">04</span><h2>模型选择</h2></div>
+    <div class="shot"><div class="shot-bar"><span class="dots"><i></i><i></i><i></i></span><span>本地模型</span><span class="tag">3 档 + Fusion</span></div>
+      <button data-zoom="assets/shots/02_models.png"><img src="assets/shots/02_models.png" alt="模型选择" loading="lazy"></button></div>
+    <p class="desc">Nova-Fast 1.7B、Nova-4B、Nova-8B 与难度路由，均在本机加载。</p>
+  </div>
+  <div class="g-item">
+    <div class="head"><span class="no">05</span><h2>交互终端</h2></div>
+    <div class="shot"><div class="shot-bar"><span class="dots"><i></i><i></i><i></i></span><span>右侧面板 · 终端</span><span class="tag">本机命令</span></div>
+      <button data-zoom="assets/shots/06_terminal.png"><img src="assets/shots/06_terminal.png" alt="交互终端" loading="lazy"></button></div>
+    <p class="desc">在右侧直接查看刚写好的文件内容，命令和结果都留在终端里。</p>
+  </div>
+</div>
+
+<footer><div class="wrap">NovaCore 3.0.0 · 以上画面均截自本机真实运行 · 纯静态页面</div></footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="close" id="lbClose">关闭 ✕</button>
+  <img id="lbImg" alt="实机画面大图">
+</div>
+<script>
+(function(){
+  var lb=document.getElementById('lightbox'), img=document.getElementById('lbImg');
+  document.querySelectorAll('[data-zoom]').forEach(function(b){
+    b.addEventListener('click',function(){ img.src=b.dataset.zoom; lb.classList.add('open'); });
+  });
+  function close(){ lb.classList.remove('open'); img.src=''; }
+  document.getElementById('lbClose').addEventListener('click',close);
+  lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+})();
+</script>
+</body>
+</html>
